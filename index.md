@@ -12,8 +12,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
 /* ==========================================================
    THE WEDDING BUREAU
-   Compact illustrated editorial homepage
-   All illustrations are stored locally in the repository.
+   Homepage styling
    ========================================================== */
 
 .home-page {
@@ -22,13 +21,8 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   --green: #193c2e;
   --green-light: #365a40;
   --sage: #a6b18a;
-  --sage-light: #e7ead8;
-  --beige: #f2eadb;
-  --yellow: #f5d58b;
-  --coral: #e9c5b8;
-  --ink: #252d27;
-  --muted: #65675f;
   --border: #eadfce;
+  --ink: #252d27;
 
   background: var(--cream);
   color: var(--ink);
@@ -85,13 +79,11 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   padding: 10px 19px;
   background: var(--green-light);
   color: white;
   border: 1px solid var(--green-light);
   border-radius: 5px;
-  font-family: 'DM Sans', sans-serif;
   font-size: 11px;
   font-weight: 600;
   transition: background .2s ease, transform .2s ease;
@@ -123,34 +115,31 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   grid-template-columns: 0.9fr 1.1fr;
   align-items: center;
   gap: 20px;
-  min-height: 330px;
-  padding: 20px 4.5%;
+  min-height: 215px;
+  padding: 8px 5%;
   background: var(--cream);
-  position: relative;
 }
 
 .home-page .hero-copy {
-  max-width: 470px;
+  max-width: 380px;
   justify-self: center;
   text-align: center;
-  position: relative;
-  z-index: 2;
 }
 
 .home-page .hero-copy h1 {
   font-family: 'Caveat', cursive !important;
-  font-size: clamp(58px, 6.3vw, 82px);
-  line-height: .85;
+  font-size: clamp(42px, 4.2vw, 52px);
+  line-height: .9;
   letter-spacing: -1px;
   font-weight: 600;
-  margin: 12px 0 20px;
+  margin: 7px 0 12px;
 }
 
 .home-page .hero-description {
-  max-width: 390px;
+  max-width: 350px;
   margin: 0 auto;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.6;
   color: var(--ink);
 }
 
@@ -158,16 +147,17 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 19px;
+  gap: 9px;
+  margin-top: 14px;
 }
 
 .home-page .hero-art {
   width: 100%;
-  height: 300px;
+  height: 185px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .home-page .hero-art img {
@@ -183,17 +173,17 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
    ========================================================== */
 
 .home-page .resources-section {
-  padding: 18px 4% 35px;
+  padding: 12px 4% 30px;
   background: var(--cream);
 }
 
 .home-page .section-heading {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 17px;
 }
 
 .home-page .section-heading h2 {
-  font-size: clamp(30px, 3.2vw, 40px);
+  font-size: clamp(29px, 3vw, 36px);
   line-height: 1;
   margin-bottom: 0;
 }
@@ -210,62 +200,82 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   content: "✳";
   color: #e8b94e;
   font-family: Georgia, serif;
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 400;
 }
 
 .home-page .resource-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
   max-width: 1450px;
   margin: 0 auto;
 }
 
 .home-page .resource-card {
   min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
 }
+
+/*
+   The source PNGs have green vertical strips at their edges.
+   The image is enlarged and centred inside an overflow-hidden
+   wrapper to crop those strips from view.
+*/
 
 .home-page .resource-image {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 130px;
-  margin-bottom: 7px;
+  height: 112px;
+  margin-bottom: 0;
   overflow: hidden;
+  background: var(--cream);
+  border: 0;
+  border-radius: 0;
 }
 
 .home-page .resource-image img {
-  width: 100%;
+  display: block;
+  width: 130%;
+  max-width: none;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
+  background: var(--cream);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   transition: transform .25s ease;
 }
 
 .home-page .resource-card:hover .resource-image img {
-  transform: translateY(-4px);
+  transform: scale(1.03);
 }
 
 .home-page .resource-card h3 {
-  font-size: 25px;
+  font-size: 23px;
   line-height: 1;
-  margin-bottom: 7px;
+  margin: 8px 9px 7px;
 }
 
 .home-page .resource-card p {
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.55;
-  min-height: 53px;
-  margin-bottom: 10px;
+  min-height: 45px;
+  margin: 0 9px 9px;
 }
 
 .home-page .resource-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 7px 14px;
+  padding: 7px 13px;
+  margin: 0 9px 9px;
   border-radius: 20px;
   font-size: 10px;
   font-weight: 600;
@@ -298,15 +308,14 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
 
 /* ==========================================================
-   LOWER SECTION
-   FEATURED RESOURCES + LOCAL GUIDE
+   FEATURED RESOURCES AND LOCAL GUIDE
    ========================================================== */
 
 .home-page .lower-section {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
   gap: 25px;
-  padding: 20px 3.5% 30px;
+  padding: 18px 3.5% 28px;
   background: var(--cream);
   align-items: stretch;
 }
@@ -316,11 +325,11 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 }
 
 .home-page .featured-heading {
-  margin-bottom: 15px;
+  margin-bottom: 13px;
 }
 
 .home-page .featured-heading h2 {
-  font-size: 36px;
+  font-size: 34px;
   line-height: 1;
   margin-bottom: 0;
 }
@@ -328,14 +337,14 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 .home-page .featured-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
+  gap: 12px;
 }
 
 .home-page .featured-card {
   min-width: 0;
   background: var(--paper);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 7px;
   overflow: hidden;
   box-shadow: 0 2px 4px rgba(55, 43, 24, .04);
   transition: transform .2s ease;
@@ -347,14 +356,16 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
 .home-page .featured-card-image {
   display: block;
-  height: 135px;
+  height: 130px;
   overflow: hidden;
+  background: var(--beige);
 }
 
 .home-page .featured-card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform .3s ease;
 }
 
@@ -367,7 +378,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 }
 
 .home-page .featured-card h3 {
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1.05;
   margin-bottom: 7px;
 }
@@ -407,15 +418,15 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 }
 
 .home-page .local-copy h2 {
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(28px, 2.8vw, 38px);
   line-height: .98;
-  margin-bottom: 13px;
+  margin-bottom: 12px;
 }
 
 .home-page .local-copy p:not(.eyebrow) {
-  font-size: 11px;
-  line-height: 1.65;
-  margin-bottom: 15px;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-bottom: 13px;
 }
 
 .home-page .local-art {
@@ -427,7 +438,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
 .home-page .local-art img {
   width: 100%;
-  max-height: 260px;
+  max-height: 230px;
   object-fit: contain;
 }
 
@@ -437,9 +448,10 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
    ========================================================== */
 
 .home-page .flower-footer {
+  display: block;
   width: 100%;
   height: auto;
-  max-height: 120px;
+  max-height: 110px;
   object-fit: cover;
   object-position: center;
   margin-top: 5px;
@@ -453,15 +465,15 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 @media (min-width: 1500px) {
 
   .home-page .home-hero {
-    min-height: 355px;
+    min-height: 235px;
   }
 
   .home-page .resource-image {
-    height: 145px;
+    height: 130px;
   }
 
   .home-page .featured-card-image {
-    height: 155px;
+    height: 150px;
   }
 
 }
@@ -470,19 +482,19 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 @media (max-width: 950px) {
 
   .home-page .home-hero {
-    min-height: 300px;
+    min-height: 210px;
   }
 
   .home-page .hero-copy h1 {
-    font-size: 65px;
+    font-size: 48px;
   }
 
   .home-page .resource-grid {
-    gap: 12px;
+    gap: 10px;
   }
 
   .home-page .resource-card h3 {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .home-page .lower-section {
@@ -503,16 +515,17 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
   .home-page .home-hero {
     grid-template-columns: 1fr;
-    padding: 30px 18px 12px;
-    gap: 0;
+    min-height: 0;
+    padding: 24px 18px 8px;
+    gap: 4px;
   }
 
   .home-page .hero-copy h1 {
-    font-size: 65px;
+    font-size: 50px;
   }
 
   .home-page .hero-art {
-    height: 210px;
+    height: 165px;
   }
 
   .home-page .resources-section {
@@ -520,24 +533,28 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   }
 
   .home-page .section-heading {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
 
   .home-page .section-heading h2 {
-    font-size: 32px;
+    font-size: 31px;
   }
 
   .home-page .resource-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px 15px;
+    gap: 22px 14px;
   }
 
   .home-page .resource-image {
     height: 120px;
   }
 
+  .home-page .resource-image img {
+    width: 125%;
+  }
+
   .home-page .resource-card h3 {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   .home-page .resource-card p {
@@ -549,7 +566,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   }
 
   .home-page .featured-heading h2 {
-    font-size: 32px;
+    font-size: 31px;
   }
 
   .home-page .featured-grid {
@@ -577,7 +594,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   }
 
   .home-page .local-copy h2 {
-    font-size: 31px;
+    font-size: 30px;
   }
 
   .home-page .flower-footer {
@@ -590,15 +607,15 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 @media (max-width: 390px) {
 
   .home-page .hero-copy h1 {
-    font-size: 57px;
+    font-size: 46px;
   }
 
   .home-page .resource-grid {
-    gap: 22px 10px;
+    gap: 20px 10px;
   }
 
   .home-page .resource-card h3 {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .home-page .local-copy h2 {
@@ -612,409 +629,387 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
 <div class="home-page">
 
+  <!-- HERO -->
 
-<!-- ========================================================
-     HERO
-     ======================================================== -->
+  <section class="home-hero">
 
-<section class="home-hero">
+    <div class="hero-copy">
 
-  <div class="hero-copy">
+      <p class="eyebrow">YOUR SOUTHWESTERN ONTARIO WEDDING RESOURCE</p>
 
-    <p class="eyebrow">YOUR SOUTHWESTERN ONTARIO WEDDING RESOURCE</p>
+      <h1>Plan, create,<br>celebrate.</h1>
 
-    <h1>Plan, create,<br>celebrate.</h1>
-
-    <p class="hero-description">
-      Ideas, guidance and local resources for weddings in Southwestern
-      Ontario. Make decisions at your own pace and create a celebration
-      that feels like you.
-    </p>
-
-    <div class="hero-actions">
-
-      <a class="button" href="#resources">
-        Explore the resources →
-      </a>
-
-      <a class="button button-outline"
-         href="{{ '/locations/' | relative_url }}">
-        Find local venues
-      </a>
-
-    </div>
-
-  </div>
-
-
-  <div class="hero-art">
-
-    <img
-      src="{{ '/assets/images/illustrations/01-vineyard-ceremony-hero.png' | relative_url }}"
-      alt="Continuous line illustration of a vineyard wedding ceremony"
-      fetchpriority="high" decoding="async">
-
-  </div>
-
-</section>
-
-
-
-<!-- ========================================================
-     EXPLORE BY TOPIC
-     ======================================================== -->
-
-<section class="resources-section" id="resources">
-
-  <div class="section-heading">
-
-    <h2 class="heading-decoration">Explore by topic</h2>
-
-  </div>
-
-
-  <div class="resource-grid">
-
-
-    <!-- WEDDING TIPS -->
-
-    <article class="resource-card">
-
-      <a class="resource-image"
-         href="{{ '/wedding-tips/' | relative_url }}"
-         aria-label="Explore Wedding Tips">
-
-        <img
-          src="{{ '/assets/images/illustrations/02-wedding-tips-checklist.png' | relative_url }}"
-          alt="Wedding planning checklist illustration"
-          loading="lazy" decoding="async">
-
-      </a>
-
-      <h3>
-        <a href="{{ '/wedding-tips/' | relative_url }}">Wedding Tips</a>
-      </h3>
-
-      <p>
-        Planning advice, timelines and answers to common questions.
+      <p class="hero-description">
+        Ideas, guidance and local resources for weddings in Southwestern
+        Ontario. Make decisions at your own pace and create a celebration
+        that feels like you.
       </p>
 
-      <a class="resource-button"
-         href="{{ '/wedding-tips/' | relative_url }}">
-        Explore tips →
-      </a>
+      <div class="hero-actions">
 
-    </article>
-
-
-
-    <!-- WEDDING CRAFTS -->
-
-    <article class="resource-card">
-
-      <a class="resource-image"
-         href="{{ '/wedding-crafts/' | relative_url }}"
-         aria-label="Explore Wedding Crafts">
-
-        <img
-          src="{{ '/assets/images/illustrations/03-wedding-crafts-scissors-ribbon.png' | relative_url }}"
-          alt="Scissors, ribbon and thread illustration"
-          loading="lazy" decoding="async">
-
-      </a>
-
-      <h3>
-        <a href="{{ '/wedding-crafts/' | relative_url }}">Wedding Crafts</a>
-      </h3>
-
-      <p>
-        DIY projects, handmade decorations and personal touches.
-      </p>
-
-      <a class="resource-button"
-         href="{{ '/wedding-crafts/' | relative_url }}">
-        Get crafty →
-      </a>
-
-    </article>
-
-
-
-    <!-- CEREMONY GUIDES -->
-
-    <article class="resource-card">
-
-      <a class="resource-image"
-         href="{{ '/ceremony-guides/' | relative_url }}"
-         aria-label="Explore Ceremony Guides">
-
-        <img
-          src="{{ '/assets/images/illustrations/04-ceremony-guides-floral-arch.png' | relative_url }}"
-          alt="Floral wedding ceremony arch illustration"
-          loading="lazy" decoding="async">
-
-      </a>
-
-      <h3>
-        <a href="{{ '/ceremony-guides/' | relative_url }}">Ceremony Guides</a>
-      </h3>
-
-      <p>
-        Ceremony structures, readings, rituals and ideas to make it personal.
-      </p>
-
-      <a class="resource-button"
-         href="{{ '/ceremony-guides/' | relative_url }}">
-        Explore guides →
-      </a>
-
-    </article>
-
-
-
-    <!-- VOW WORKSHOP -->
-
-    <article class="resource-card">
-
-      <a class="resource-image"
-         href="{{ '/vow-workshop/' | relative_url }}"
-         aria-label="Visit the Vow Workshop">
-
-        <img
-          src="{{ '/assets/images/illustrations/05-vow-workshop-book.png' | relative_url }}"
-          alt="Open wedding vows book illustration"
-          loading="lazy" decoding="async">
-
-      </a>
-
-      <h3>
-        <a href="{{ '/vow-workshop/' | relative_url }}">Vow Workshop</a>
-      </h3>
-
-      <p>
-        Questions and exercises to help you write meaningful vows.
-      </p>
-
-      <a class="resource-button"
-         href="{{ '/vow-workshop/' | relative_url }}">
-        Start writing →
-      </a>
-
-    </article>
-
-
-
-    <!-- VENUES PER AREA -->
-
-    <article class="resource-card">
-
-      <a class="resource-image"
-         href="{{ '/locations/' | relative_url }}"
-         aria-label="Explore Venues per Area">
-
-        <img
-          src="{{ '/assets/images/illustrations/06-venues-area-map.png' | relative_url }}"
-          alt="Illustrated map with location marker"
-          loading="lazy" decoding="async">
-
-      </a>
-
-      <h3>
-        <a href="{{ '/locations/' | relative_url }}">Venues per Area</a>
-      </h3>
-
-      <p>
-        Discover venues and local information across Southwestern Ontario.
-      </p>
-
-      <a class="resource-button"
-         href="{{ '/locations/' | relative_url }}">
-        Find venues →
-      </a>
-
-    </article>
-
-
-  </div>
-
-</section>
-
-
-
-<!-- ========================================================
-     FEATURED RESOURCES AND LOCAL GUIDE
-     ======================================================== -->
-
-<section class="lower-section">
-
-
-  <!-- FEATURED ARTICLES -->
-
-  <div class="featured-section">
-
-    <div class="featured-heading">
-
-      <h2 class="heading-decoration">Featured resources</h2>
-
-    </div>
-
-
-    <div class="featured-grid">
-
-
-      <!-- CEREMONY RITUALS -->
-
-      <article class="featured-card">
-
-        <a class="featured-card-image"
-           href="{{ '/ceremony-guides/' | relative_url }}">
-
-          <img
-            src="https://images.pexels.com/photos/29600957/pexels-photo-29600957.jpeg?auto=compress&cs=tinysrgb&w=1000"
-            alt="A couple holding hands during a wedding handfasting ritual"
-            loading="lazy" decoding="async">
-
+        <a class="button" href="#resources">
+          Explore the resources →
         </a>
 
-        <div class="featured-card-content">
-
-          <h3>20 Meaningful Ceremony Rituals</h3>
-
-          <p>
-            Symbolic ideas to make your ceremony uniquely yours.
-          </p>
-
-          <a class="featured-link"
-             href="{{ '/ceremony-guides/' | relative_url }}">
-            Read more →
-          </a>
-
-        </div>
-
-      </article>
-
-
-
-      <!-- WEDDING DECOR -->
-
-      <article class="featured-card">
-
-        <a class="featured-card-image"
-           href="{{ '/wedding-crafts/' | relative_url }}">
-
-          <img
-            src="https://images.unsplash.com/photo-1775126964424-913480443772?auto=format&fit=crop&fm=jpg&q=85&w=1000"
-            alt="A wedding reception table arranged with flowers and table settings"
-            loading="lazy" decoding="async">
-
+        <a class="button button-outline"
+           href="{{ '/locations/' | relative_url }}">
+          Find local venues
         </a>
 
-        <div class="featured-card-content">
-
-          <h3>DIY Decor Ideas That Actually Work</h3>
-
-          <p>
-            Creative, budget-friendly projects for your big day.
-          </p>
-
-          <a class="featured-link"
-             href="{{ '/wedding-crafts/' | relative_url }}">
-            Read more →
-          </a>
-
-        </div>
-
-      </article>
-
-
-
-      <!-- PERSONAL VOWS -->
-
-      <article class="featured-card">
-
-        <a class="featured-card-image"
-           href="{{ '/vow-workshop/' | relative_url }}">
-
-          <img
-            src="https://images.pexels.com/photos/35870547/pexels-photo-35870547.jpeg?auto=compress&cs=tinysrgb&w=1000"
-            alt="Handwritten wedding vows and wedding rings arranged together"
-            loading="lazy" decoding="async">
-
-        </a>
-
-        <div class="featured-card-content">
-
-          <h3>How to Write Personal Vows</h3>
-
-          <p>
-            A step-by-step guide with prompts and examples.
-          </p>
-
-          <a class="featured-link"
-             href="{{ '/vow-workshop/' | relative_url }}">
-            Read more →
-          </a>
-
-        </div>
-
-      </article>
-
-
-    </div>
-
-  </div>
-
-
-
-  <!-- LOCAL GUIDE -->
-
-  <div class="local-focus">
-
-    <div class="local-copy">
-
-      <p class="eyebrow">📍 LOCAL FOCUS</p>
-
-      <h2>Getting married in Guelph to London</h2>
-
-      <p>
-        Venue ideas, planning resources and local inspiration across
-        Southwestern Ontario.
-      </p>
-
-      <a class="button"
-         href="{{ '/locations/' | relative_url }}">
-        Explore the area →
-      </a>
+      </div>
 
     </div>
 
 
-    <div class="local-art">
+    <div class="hero-art">
 
       <img
-        src="{{ '/assets/images/illustrations/07-regional-signpost.png' | relative_url }}"
-        alt="Illustrated regional signpost for Southwestern Ontario"
-        loading="lazy" decoding="async">
+        src="{{ '/assets/images/illustrations/01-vineyard-ceremony-hero.png' | relative_url }}"
+        alt="Continuous line illustration of a vineyard wedding ceremony"
+        fetchpriority="high"
+        decoding="async">
 
     </div>
 
-  </div>
+  </section>
 
 
-</section>
+  <!-- EXPLORE BY TOPIC -->
+
+  <section class="resources-section" id="resources">
+
+    <div class="section-heading">
+      <h2 class="heading-decoration">Explore by topic</h2>
+    </div>
+
+    <div class="resource-grid">
+
+      <!-- WEDDING TIPS -->
+
+      <article class="resource-card">
+
+        <a class="resource-image"
+           href="{{ '/wedding-tips/' | relative_url }}"
+           aria-label="Explore Wedding Tips">
+
+          <img
+            src="{{ '/assets/images/illustrations/02-wedding-tips-checklist.png' | relative_url }}"
+            alt="Wedding planning checklist illustration"
+            loading="lazy"
+            decoding="async">
+
+        </a>
+
+        <h3>
+          <a href="{{ '/wedding-tips/' | relative_url }}">Wedding Tips</a>
+        </h3>
+
+        <p>
+          Planning advice, timelines and answers to common questions.
+        </p>
+
+        <a class="resource-button"
+           href="{{ '/wedding-tips/' | relative_url }}">
+          Explore tips →
+        </a>
+
+      </article>
 
 
+      <!-- WEDDING CRAFTS -->
 
-<!-- ========================================================
-     BOTANICAL FOOTER
-     ======================================================== -->
+      <article class="resource-card">
 
-<img
-  class="flower-footer"
-  src="{{ '/assets/images/illustrations/08-botanical-footer.png' | relative_url }}"
-  alt=""
-  loading="lazy"
-  aria-hidden="true">
+        <a class="resource-image"
+           href="{{ '/wedding-crafts/' | relative_url }}"
+           aria-label="Explore Wedding Crafts">
 
+          <img
+            src="{{ '/assets/images/illustrations/03-wedding-crafts-scissors-ribbon.png' | relative_url }}"
+            alt="Scissors, ribbon and thread illustration"
+            loading="lazy"
+            decoding="async">
+
+        </a>
+
+        <h3>
+          <a href="{{ '/wedding-crafts/' | relative_url }}">Wedding Crafts</a>
+        </h3>
+
+        <p>
+          DIY projects, handmade decorations and personal touches.
+        </p>
+
+        <a class="resource-button"
+           href="{{ '/wedding-crafts/' | relative_url }}">
+          Get crafty →
+        </a>
+
+      </article>
+
+
+      <!-- CEREMONY GUIDES -->
+
+      <article class="resource-card">
+
+        <a class="resource-image"
+           href="{{ '/ceremony-guides/' | relative_url }}"
+           aria-label="Explore Ceremony Guides">
+
+          <img
+            src="{{ '/assets/images/illustrations/04-ceremony-guides-floral-arch.png' | relative_url }}"
+            alt="Floral wedding ceremony arch illustration"
+            loading="lazy"
+            decoding="async">
+
+        </a>
+
+        <h3>
+          <a href="{{ '/ceremony-guides/' | relative_url }}">Ceremony Guides</a>
+        </h3>
+
+        <p>
+          Ceremony structures, readings, rituals and ideas to make it personal.
+        </p>
+
+        <a class="resource-button"
+           href="{{ '/ceremony-guides/' | relative_url }}">
+          Explore guides →
+        </a>
+
+      </article>
+
+
+      <!-- VOW WORKSHOP -->
+
+      <article class="resource-card">
+
+        <a class="resource-image"
+           href="{{ '/vow-workshop/' | relative_url }}"
+           aria-label="Visit the Vow Workshop">
+
+          <img
+            src="{{ '/assets/images/illustrations/05-vow-workshop-book.png' | relative_url }}"
+            alt="Open wedding vows book illustration"
+            loading="lazy"
+            decoding="async">
+
+        </a>
+
+        <h3>
+          <a href="{{ '/vow-workshop/' | relative_url }}">Vow Workshop</a>
+        </h3>
+
+        <p>
+          Questions and exercises to help you write meaningful vows.
+        </p>
+
+        <a class="resource-button"
+           href="{{ '/vow-workshop/' | relative_url }}">
+          Start writing →
+        </a>
+
+      </article>
+
+
+      <!-- VENUES PER AREA -->
+
+      <article class="resource-card">
+
+        <a class="resource-image"
+           href="{{ '/locations/' | relative_url }}"
+           aria-label="Explore Venues per Area">
+
+          <img
+            src="{{ '/assets/images/illustrations/06-venues-area-map.png' | relative_url }}"
+            alt="Illustrated map with location marker"
+            loading="lazy"
+            decoding="async">
+
+        </a>
+
+        <h3>
+          <a href="{{ '/locations/' | relative_url }}">Venues per Area</a>
+        </h3>
+
+        <p>
+          Discover venues and local information across Southwestern Ontario.
+        </p>
+
+        <a class="resource-button"
+           href="{{ '/locations/' | relative_url }}">
+          Find venues →
+        </a>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURED RESOURCES AND LOCAL GUIDE -->
+
+  <section class="lower-section">
+
+    <!-- FEATURED ARTICLES -->
+
+    <div class="featured-section">
+
+      <div class="featured-heading">
+        <h2 class="heading-decoration">Featured resources</h2>
+      </div>
+
+      <div class="featured-grid">
+
+        <!-- CEREMONY RITUALS -->
+
+        <article class="featured-card">
+
+          <a class="featured-card-image"
+             href="{{ '/ceremony-guides/' | relative_url }}">
+
+            <img
+              src="https://images.pexels.com/photos/29600957/pexels-photo-29600957.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="A couple holding hands during a wedding handfasting ritual"
+              loading="lazy"
+              decoding="async">
+
+          </a>
+
+          <div class="featured-card-content">
+
+            <h3>20 Meaningful Ceremony Rituals</h3>
+
+            <p>
+              Symbolic ideas to make your ceremony uniquely yours.
+            </p>
+
+            <a class="featured-link"
+               href="{{ '/ceremony-guides/' | relative_url }}">
+              Read more →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- WEDDING DECOR -->
+
+        <article class="featured-card">
+
+          <a class="featured-card-image"
+             href="{{ '/wedding-crafts/' | relative_url }}">
+
+            <img
+              src="https://images.unsplash.com/photo-1775126964424-913480443772?auto=format&fit=crop&fm=jpg&q=85&w=1000"
+              alt="A wedding reception table arranged with flowers and table settings"
+              loading="lazy"
+              decoding="async">
+
+          </a>
+
+          <div class="featured-card-content">
+
+            <h3>DIY Decor Ideas That Actually Work</h3>
+
+            <p>
+              Creative, budget-friendly projects for your big day.
+            </p>
+
+            <a class="featured-link"
+               href="{{ '/wedding-crafts/' | relative_url }}">
+              Read more →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- PERSONAL VOWS -->
+
+        <article class="featured-card">
+
+          <a class="featured-card-image"
+             href="{{ '/vow-workshop/' | relative_url }}">
+
+            <img
+              src="https://images.pexels.com/photos/35870547/pexels-photo-35870547.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="Handwritten wedding vows and wedding rings arranged together"
+              loading="lazy"
+              decoding="async">
+
+          </a>
+
+          <div class="featured-card-content">
+
+            <h3>How to Write Personal Vows</h3>
+
+            <p>
+              A step-by-step guide with prompts and examples.
+            </p>
+
+            <a class="featured-link"
+               href="{{ '/vow-workshop/' | relative_url }}">
+              Read more →
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+
+    <!-- LOCAL GUIDE -->
+
+    <div class="local-focus">
+
+      <div class="local-copy">
+
+        <p class="eyebrow">📍 LOCAL FOCUS</p>
+
+        <h2>Getting married in Guelph to London</h2>
+
+        <p>
+          Venue ideas, planning resources and local inspiration across
+          Southwestern Ontario.
+        </p>
+
+        <a class="button"
+           href="{{ '/locations/' | relative_url }}">
+          Explore the area →
+        </a>
+
+      </div>
+
+
+      <div class="local-art">
+
+        <img
+          src="{{ '/assets/images/illustrations/07-regional-signpost.png' | relative_url }}"
+          alt="Illustrated regional signpost for Southwestern Ontario"
+          loading="lazy"
+          decoding="async">
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BOTANICAL FOOTER -->
+
+  <img
+    class="flower-footer"
+    src="{{ '/assets/images/illustrations/08-botanical-footer.png' | relative_url }}"
+    alt=""
+    loading="lazy"
+    aria-hidden="true">
 
 </div>
