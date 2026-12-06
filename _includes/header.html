@@ -1,13 +1,146 @@
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-title" href="{{ '/' | relative_url }}">DR Officiant</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="{{ '/' | relative_url }}">Home</a>
-      <a href="{{ '/wedding-tips/' | relative_url }}">Wedding Tips</a>
-      <a href="{{ '/wedding-crafts/' | relative_url }}">Wedding Crafts</a>
-      <a href="{{ '/ceremony-guides/' | relative_url }}">Ceremony Guides</a>
-      <a href="{{ '/vow-workshop/' | relative_url }}">Vow Workshop</a>
-      <a href="{{ '/locations/' | relative_url }}">Venues per Area</a>
-    </nav>
-  </div>
+
+<header class="wb-header">
+
+  <a class="wb-logo" href="{{ '/' | relative_url }}">
+    <span class="wb-logo-flower">❧</span>
+    <span class="wb-logo-text">
+      The<br>Wedding Bureau
+    </span>
+  </a>
+
+  <nav class="wb-navigation" aria-label="Main navigation">
+
+    <a href="{{ '/' | relative_url }}">Home</a>
+
+    <a href="{{ '/wedding-tips/' | relative_url }}">Wedding Tips</a>
+
+    <a href="{{ '/wedding-crafts/' | relative_url }}">Wedding Crafts</a>
+
+    <a href="{{ '/ceremony-guides/' | relative_url }}">Ceremony Guides</a>
+
+    <a href="{{ '/vow-workshop/' | relative_url }}">Vow Workshop</a>
+
+    <a href="{{ '/locations/' | relative_url }}">Venues per Area</a>
+
+  </nav>
+
 </header>
+
+<style>
+
+/* THE WEDDING BUREAU HEADER */
+
+.wb-header {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #fffaf1;
+  border-bottom: 1px solid #e9e1d4;
+  position: relative;
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.wb-header * {
+  box-sizing: border-box;
+}
+
+/* LOGO */
+
+.wb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #193c2e !important;
+  text-decoration: none !important;
+  flex-shrink: 0;
+}
+
+.wb-logo-flower {
+  font-family: Georgia, serif;
+  font-size: 45px;
+  color: #78916f;
+  line-height: 1;
+  transform: rotate(-25deg);
+}
+
+.wb-logo-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: .83;
+  letter-spacing: -1px;
+}
+
+/* NAVIGATION */
+
+.wb-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 2.2vw, 32px);
+}
+
+.wb-navigation a {
+  color: #252d27 !important;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.wb-navigation a:hover {
+  color: #78916f !important;
+}
+
+/* TABLETS */
+
+@media (max-width: 950px) {
+
+  .wb-header {
+    flex-direction: column;
+    padding: 15px 15px;
+    gap: 14px;
+  }
+
+  .wb-navigation {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+  .wb-header {
+    padding: 15px 10px;
+  }
+
+  .wb-logo-text {
+    font-size: 25px;
+  }
+
+  .wb-logo-flower {
+    font-size: 37px;
+  }
+
+  .wb-navigation {
+    gap: 12px 15px;
+  }
+
+  .wb-navigation a {
+    font-size: 11px;
+  }
+
+}
+
+</style>
