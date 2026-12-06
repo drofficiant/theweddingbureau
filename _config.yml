@@ -1,13 +1,19 @@
-title: "DR Officiant"
-description: "Humanist wedding ceremonies and practical wedding information for Southwestern Ontario."
+
+title: "The Wedding Bureau"
+description: "Wedding tips, crafts, ceremony guides, vow-writing resources and local wedding venues across Southwestern Ontario."
+
 url: "https://drofficiant.github.io"
-baseurl: ""
+baseurl: "/theweddingbureau"
+
 author:
-  name: "DR Officiant"
+  name: "The Wedding Bureau"
+
 permalink: pretty
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+
 exclude:
   - README.md
   - Gemfile
