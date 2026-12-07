@@ -9,10 +9,9 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
 /* ==========================================================
    THE WEDDING BUREAU
-   Homepage styling
+   Compact editorial homepage
    ========================================================== */
 
 .home-page {
@@ -24,11 +23,11 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   --border: #eadfce;
   --ink: #252d27;
 
+  width: 100%;
+  overflow: hidden;
   background: var(--cream);
   color: var(--ink);
   font-family: 'DM Sans', sans-serif;
-  width: 100%;
-  overflow: hidden;
 }
 
 .home-page *,
@@ -62,14 +61,13 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
 .home-page .eyebrow {
   color: var(--green-light);
-  font-family: 'DM Sans', sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
+  line-height: 1.5;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
-
 
 /* ==========================================================
    BUTTONS
@@ -79,7 +77,8 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 19px;
+  white-space: nowrap;
+  padding: 10px 17px;
   background: var(--green-light);
   color: white;
   border: 1px solid var(--green-light);
@@ -105,55 +104,64 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   color: white;
 }
 
-
 /* ==========================================================
    HERO
+   The height is determined by the image and text, not by
+   a large minimum-height or excessive vertical padding.
    ========================================================== */
 
 .home-page .home-hero {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(320px, .85fr) minmax(0, 1.5fr);
   align-items: center;
-  gap: 20px;
-  min-height: 215px;
-  padding: 8px 5%;
+  gap: 45px;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 22px 5% 18px;
   background: var(--cream);
 }
 
 .home-page .hero-copy {
-  max-width: 380px;
+  width: 100%;
+  max-width: 420px;
   justify-self: center;
   text-align: center;
 }
 
+.home-page .hero-copy .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
 .home-page .hero-copy h1 {
   font-family: 'Caveat', cursive !important;
-  font-size: clamp(42px, 4.2vw, 52px);
-  line-height: .9;
+  font-size: clamp(44px, 4.2vw, 58px);
+  line-height: .86;
   letter-spacing: -1px;
   font-weight: 600;
-  margin: 7px 0 12px;
+  margin: 8px 0 13px;
 }
 
 .home-page .hero-description {
-  max-width: 350px;
+  max-width: 390px;
   margin: 0 auto;
   font-size: 12px;
   line-height: 1.6;
-  color: var(--ink);
 }
 
 .home-page .hero-actions {
   display: flex;
+  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 9px;
-  margin-top: 14px;
+  margin-top: 15px;
 }
 
 .home-page .hero-art {
   width: 100%;
-  height: 185px;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -162,27 +170,23 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
 .home-page .hero-art img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 250px;
   object-fit: contain;
   object-position: center;
 }
 
-
 /* ==========================================================
-   RESOURCE CATEGORIES
+   SECTION HEADINGS
    ========================================================== */
-
-.home-page .resources-section {
-  padding: 12px 4% 30px;
-  background: var(--cream);
-}
 
 .home-page .section-heading {
   text-align: center;
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
-.home-page .section-heading h2 {
+.home-page .section-heading h2,
+.home-page .featured-heading h2 {
   font-size: clamp(29px, 3vw, 36px);
   line-height: 1;
   margin-bottom: 0;
@@ -192,7 +196,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 13px;
 }
 
 .home-page .heading-decoration::before,
@@ -200,53 +204,64 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   content: "✳";
   color: #e8b94e;
   font-family: Georgia, serif;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 400;
+}
+
+/* ==========================================================
+   EXPLORE BY TOPIC
+   No card borders, no rectangular backgrounds around images.
+   The image wrapper clips the green strips at the sides of
+   the original PNG files.
+   ========================================================== */
+
+.home-page .resources-section {
+  padding: 15px 4% 28px;
+  background: var(--cream);
 }
 
 .home-page .resource-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  gap: 22px;
   max-width: 1450px;
   margin: 0 auto;
 }
 
 .home-page .resource-card {
   min-width: 0;
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
 }
-
-/*
-   The source PNGs have green vertical strips at their edges.
-   The image is enlarged and centred inside an overflow-hidden
-   wrapper to crop those strips from view.
-*/
 
 .home-page .resource-image {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 112px;
-  margin-bottom: 0;
+  height: 125px;
+  margin: 0 0 8px;
   overflow: hidden;
-  background: var(--cream);
+  background: transparent;
   border: 0;
   border-radius: 0;
+  box-shadow: none;
 }
+
+/* Enlarging the PNG inside the wrapper crops its outer strips.
+   The wrapper itself has no border or coloured background. */
 
 .home-page .resource-image img {
   display: block;
-  width: 130%;
+  width: 155%;
   max-width: none;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  background: var(--cream);
+  background: transparent;
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -260,14 +275,14 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 .home-page .resource-card h3 {
   font-size: 23px;
   line-height: 1;
-  margin: 8px 9px 7px;
+  margin: 0 0 7px;
 }
 
 .home-page .resource-card p {
   font-size: 10px;
   line-height: 1.55;
-  min-height: 45px;
-  margin: 0 9px 9px;
+  min-height: 43px;
+  margin-bottom: 9px;
 }
 
 .home-page .resource-button {
@@ -275,7 +290,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   align-items: center;
   justify-content: center;
   padding: 7px 13px;
-  margin: 0 9px 9px;
   border-radius: 20px;
   font-size: 10px;
   font-weight: 600;
@@ -306,9 +320,8 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   background: #e0e5cd;
 }
 
-
 /* ==========================================================
-   FEATURED RESOURCES AND LOCAL GUIDE
+   FEATURED RESOURCES
    ========================================================== */
 
 .home-page .lower-section {
@@ -326,12 +339,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
 .home-page .featured-heading {
   margin-bottom: 13px;
-}
-
-.home-page .featured-heading h2 {
-  font-size: 34px;
-  line-height: 1;
-  margin-bottom: 0;
 }
 
 .home-page .featured-grid {
@@ -358,7 +365,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   display: block;
   height: 130px;
   overflow: hidden;
-  background: var(--beige);
+  background: #f2eadb;
 }
 
 .home-page .featured-card-image img {
@@ -395,7 +402,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   font-weight: 700;
   color: var(--green);
 }
-
 
 /* ==========================================================
    LOCAL AREA
@@ -442,7 +448,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   object-fit: contain;
 }
 
-
 /* ==========================================================
    BOTANICAL FOOTER
    ========================================================== */
@@ -457,40 +462,25 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   margin-top: 5px;
 }
 
-
 /* ==========================================================
-   RESPONSIVE DESIGN
+   TABLET
    ========================================================== */
-
-@media (min-width: 1500px) {
-
-  .home-page .home-hero {
-    min-height: 235px;
-  }
-
-  .home-page .resource-image {
-    height: 130px;
-  }
-
-  .home-page .featured-card-image {
-    height: 150px;
-  }
-
-}
-
 
 @media (max-width: 950px) {
 
   .home-page .home-hero {
-    min-height: 210px;
+    grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr);
+    gap: 20px;
+    padding-left: 4%;
+    padding-right: 4%;
   }
 
   .home-page .hero-copy h1 {
-    font-size: 48px;
+    font-size: 46px;
   }
 
   .home-page .resource-grid {
-    gap: 10px;
+    gap: 12px;
   }
 
   .home-page .resource-card h3 {
@@ -507,25 +497,34 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
     padding: 22px 0 10px;
     grid-template-columns: 1fr .8fr;
   }
-
 }
 
+/* ==========================================================
+   MOBILE
+   ========================================================== */
 
 @media (max-width: 650px) {
 
   .home-page .home-hero {
     grid-template-columns: 1fr;
-    min-height: 0;
-    padding: 24px 18px 8px;
-    gap: 4px;
+    gap: 12px;
+    padding: 22px 18px 10px;
+  }
+
+  .home-page .hero-copy {
+    max-width: 420px;
   }
 
   .home-page .hero-copy h1 {
-    font-size: 50px;
+    font-size: 49px;
   }
 
   .home-page .hero-art {
-    height: 165px;
+    max-height: 170px;
+  }
+
+  .home-page .hero-art img {
+    max-height: 170px;
   }
 
   .home-page .resources-section {
@@ -542,7 +541,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
   .home-page .resource-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 14px;
+    gap: 22px 15px;
   }
 
   .home-page .resource-image {
@@ -550,7 +549,7 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   }
 
   .home-page .resource-image img {
-    width: 125%;
+    width: 145%;
   }
 
   .home-page .resource-card h3 {
@@ -600,14 +599,20 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   .home-page .flower-footer {
     max-height: 75px;
   }
-
 }
 
+/* ==========================================================
+   VERY SMALL SCREENS
+   ========================================================== */
 
 @media (max-width: 390px) {
 
   .home-page .hero-copy h1 {
-    font-size: 46px;
+    font-size: 45px;
+  }
+
+  .home-page .hero-actions {
+    flex-wrap: wrap;
   }
 
   .home-page .resource-grid {
@@ -621,7 +626,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
   .home-page .local-copy h2 {
     font-size: 27px;
   }
-
 }
 
 </style>
@@ -660,7 +664,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
     </div>
 
-
     <div class="hero-art">
 
       <img
@@ -683,8 +686,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
     </div>
 
     <div class="resource-grid">
-
-      <!-- WEDDING TIPS -->
 
       <article class="resource-card">
 
@@ -716,8 +717,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
       </article>
 
 
-      <!-- WEDDING CRAFTS -->
-
       <article class="resource-card">
 
         <a class="resource-image"
@@ -747,8 +746,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
       </article>
 
-
-      <!-- CEREMONY GUIDES -->
 
       <article class="resource-card">
 
@@ -780,8 +777,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
       </article>
 
 
-      <!-- VOW WORKSHOP -->
-
       <article class="resource-card">
 
         <a class="resource-image"
@@ -811,8 +806,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
       </article>
 
-
-      <!-- VENUES PER AREA -->
 
       <article class="resource-card">
 
@@ -852,8 +845,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
   <section class="lower-section">
 
-    <!-- FEATURED ARTICLES -->
-
     <div class="featured-section">
 
       <div class="featured-heading">
@@ -861,8 +852,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
       </div>
 
       <div class="featured-grid">
-
-        <!-- CEREMONY RITUALS -->
 
         <article class="featured-card">
 
@@ -895,8 +884,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
         </article>
 
 
-        <!-- WEDDING DECOR -->
-
         <article class="featured-card">
 
           <a class="featured-card-image"
@@ -927,8 +914,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
 
         </article>
 
-
-        <!-- PERSONAL VOWS -->
 
         <article class="featured-card">
 
@@ -965,8 +950,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
     </div>
 
 
-    <!-- LOCAL GUIDE -->
-
     <div class="local-focus">
 
       <div class="local-copy">
@@ -986,7 +969,6 @@ description: Wedding tips, crafts, ceremony guides, vow-writing resources and lo
         </a>
 
       </div>
-
 
       <div class="local-art">
 
